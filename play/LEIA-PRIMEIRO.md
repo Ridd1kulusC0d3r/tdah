@@ -28,15 +28,21 @@ A primeira versão na Play é o **app local**: sem conta, sem servidor, tudo no 
 
 Quando o servidor estiver no ar e você quiser contas e vínculo no Android, cadastre `AGORA_API_URL` e refaça a seção de segurança dos dados (o fim de `FORMULARIOS.md` traz o que muda).
 
+## Antes de tudo: estrutura da empresa
+
+O AAB da loja só é gerado quando o verificador de lançamento libera: domínio, e-mail, repositório, hospedagem e Play Console em nome da empresa, nada em conta pessoal. Siga `docs/ESTRUTURA-HOMOLOGADA.md` e preencha `config/lancamento.json`. Confira com:
+
+    python3 ferramentas/checar_lancamento.py --etapa loja
+
 ## Passo 0. Ver o app no seu celular hoje
 
-No Android, abra https://github.com/Ridd1kulusC0d3r/tdah/releases/tag/teste-android, baixe `agora-2.2.0-teste.apk` e permita instalar quando o sistema pedir. É o mesmo app da loja, com assinatura de teste.
+*Actions › Android › execução mais recente › Artifacts › agora-debug.apk*: baixe, descompacte e instale no Android (permita instalar quando o sistema pedir). É o mesmo app da loja, com assinatura de teste.
 
 ## Passo 1. Conta de desenvolvedor (uma vez)
 
 1. Abra https://play.google.com/console/signup e escolha o tipo de conta.
-   - **Pessoal:** pede documento e verificação de identidade. Contas pessoais criadas depois de 13/11/2023 precisam de um **teste fechado com pelo menos 12 testadores, inscritos sem parar por 14 dias**, antes de liberar a produção.
-   - **Organização:** pede CNPJ e número D-U-N-S (gratuito, sai em alguns dias úteis). A regra dos 12 testadores é das contas pessoais.
+   - **Organização (a do Agora):** pede CNPJ, número D-U-N-S (gratuito, sai em alguns dias úteis), site e e-mail da empresa (não pessoais) e telefones verificados. O verificador de lançamento exige este tipo.
+   - Pessoal: não use para o Agora. Além de ligar o app à pessoa física, contas pessoais criadas depois de 13/11/2023 precisam de um teste fechado com 12 testadores por 14 dias.
 2. Pague a taxa de registro (única) e conclua a verificação.
 
 ## Passo 2. Chave de assinatura (já criada: só colar no GitHub, 2 minutos)
@@ -59,12 +65,9 @@ Por que não é arriscado: o Play Console usa a **Assinatura de apps do Google P
 Prefere criar a sua? Rode `android/gerar-chave.sh` no seu computador (precisa do Java) e cadastre os mesmos dois secrets.
 A chave **não** vai para o repositório: o `.gitignore` já ignora `*.jks`.
 
-## Passo 3. Política de privacidade (já pública)
+## Passo 3. Política de privacidade no domínio da empresa
 
-A política do app está em `PRIVACIDADE.md`, na raiz do repositório, e o GitHub já a mostra como página pública:
-https://github.com/Ridd1kulusC0d3r/tdah/blob/main/PRIVACIDADE.md
-
-É esse o link que o app abre em Mais e o que vai no Play Console. Quando o site estiver no ar (GitHub Pages ou Netlify, veja `prototipo/PUBLICAR.md`), você pode trocar: crie a variável `AGORA_PRIVACIDADE_URL` em *Settings › Secrets and variables › Actions › Variables* com o novo endereço e rode o build de novo.
+O texto está em `PRIVACIDADE.md` (e já vai dentro do app, em `privacidade.html`, que abre sem internet). A Play exige também um endereço público: publique o site no domínio da empresa e coloque o endereço em `privacidade_url` de `config/lancamento.json` (ex.: `https://agora.lumeclinica.com/privacidade.html`). O verificador recusa endereço fora do domínio ou em hospedagem pessoal.
 O texto sai de `ferramentas/prototipo_legal/privacidade-app.md`; ao mudar, rode `python3 ferramentas/gerar_prototipo.py`.
 
 ## Passo 4. Criar o app no Play Console

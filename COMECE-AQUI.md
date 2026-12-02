@@ -31,8 +31,9 @@ Pagamentos começam em **modo de teste**: a página de checkout tem botões "apr
 1. **Crie o repositório** privado no GitHub e suba esta pasta (o `.gitignore` já deixa de fora dados, `.env` e chaves).
 2. **Siga `docs/PRODUCAO.md`**: chave de criptografia, `.env`, `docker compose up -d`, promover sua conta a administradora, webhooks, backup no S3.
 3. **Site e app no celular hoje, sem servidor:** `prototipo/PUBLICAR.md` (Netlify Drop ou GitHub Pages; o app instala pela opção "Adicionar à tela inicial" e funciona sem internet).
-4. **Google Play:** `play/LEIA-PRIMEIRO.md` (textos, imagens e respostas dos formulários prontos).
-5. **Antes de cobrar:** revisão do advogado (privacidade, termos, RIPD em `docs/RIPD.md`) e da publicidade com a orientação do CRP-04.
+4. **Estrutura da empresa antes de publicar:** `docs/ESTRUTURA-HOMOLOGADA.md`. Domínio, e-mail, repositório, hospedagem e Play Console em nome do CNPJ; o verificador `ferramentas/checar_lancamento.py` bloqueia a loja e o site até isso estar feito.
+5. **Google Play:** `play/LEIA-PRIMEIRO.md` (textos, imagens e respostas dos formulários prontos).
+6. **Antes de cobrar:** revisão do advogado (privacidade, termos, RIPD em `docs/RIPD.md`) e da publicidade com a orientação do CRP-04.
 
 ## O que tem na pasta
 

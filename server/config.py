@@ -9,6 +9,15 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 
 
+def _lancamento():
+    """config/lancamento.json: domínio, contato e endereços oficiais (ver docs/ESTRUTURA-HOMOLOGADA.md)."""
+    import json
+    try:
+        return json.loads((RAIZ / "config" / "lancamento.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def _carregar_dotenv():
     """Lê RAIZ/.env (formato CHAVE=valor) sem sobrescrever o ambiente já definido."""
     arq = Path(os.environ.get("AGORA_ENV_ARQUIVO", RAIZ / ".env"))
@@ -77,7 +86,8 @@ class Config:
         # responsável técnico (aparece em todo serviço psicológico anunciado)
         self.responsavel_nome = env("AGORA_RESPONSAVEL_NOME", "Deivison Mendes")
         self.responsavel_crp = env("AGORA_RESPONSAVEL_CRP", "CRP-04/65709")
-        self.contato_publico = env("AGORA_CONTATO_PUBLICO", "contato@psicologotech.com.br")
+        # contato público: a variável vence; depois, o e-mail oficial em config/lancamento.json (estrutura homologada)
+        self.contato_publico = env("AGORA_CONTATO_PUBLICO", _lancamento().get("contato_publico") or "contato@psicologotech.com.br")
         # segurança
         self.exigir_2fa_admin = env("AGORA_EXIGIR_2FA_ADMIN", "1") == "1"
         self.retencao_meses = env_int("AGORA_RETENCAO_MESES", 24)  # contatos de interesse sem resposta
@@ -85,7 +95,7 @@ class Config:
         # Web Push (gere com: python3 server/admin.py vapid)
         self.vapid_privada = env("AGORA_VAPID_PRIVADA")
         self.vapid_publica = env("AGORA_VAPID_PUBLICA")
-        self.vapid_contato = env("AGORA_VAPID_CONTATO", "mailto:contato@psicologotech.com.br")
+        self.vapid_contato = env("AGORA_VAPID_CONTATO", "mailto:" + self.contato_publico)
         # backup externo compatível com S3 (AWS, Backblaze B2, Cloudflare R2, Wasabi...)
         self.s3_endpoint = env("AGORA_S3_ENDPOINT")  # ex.: https://s3.us-east-005.backblazeb2.com
         self.s3_regiao = env("AGORA_S3_REGIAO", "us-east-1")

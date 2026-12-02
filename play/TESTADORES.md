@@ -83,6 +83,6 @@ No Console: *Painel › Solicitar acesso à produção*. O Google pergunta sobre
 
 ## Antes do teste fechado: APK direto no seu celular
 
-Cada push na `main` publica um APK de teste em **Releases › teste-android** no GitHub (`agora-2.2.0-teste.apk`).
-Abra esse link no Android, baixe e permita "instalar apps desconhecidos" quando o sistema pedir. Serve para você conferir o app hoje.
-Antes de instalar a versão da Play, desinstale esta: as duas têm o mesmo nome de pacote, mas assinaturas diferentes.
+*Actions › Android › execução mais recente › Artifacts › agora-debug.apk*: baixe, descompacte e instale no Android, permitindo "instalar apps desconhecidos" quando o sistema pedir. Serve para você conferir o app.
+Para os testadores, use só o link de inscrição da Play: o APK de teste não é distribuído publicamente.
+Antes de instalar a versão da Play, desinstale o APK de teste: os dois têm assinaturas diferentes.

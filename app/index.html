@@ -363,6 +363,7 @@ a.btn{text-decoration:none;color:inherit;justify-self:start}
 const KEY = "agora.v1";
 const CFG = window.AGORA_CONFIG || {};
 const PRIVACIDADE = CFG.privacidade || "../privacidade.html";
+const PRIV_ALVO = /^https?:/.test(PRIVACIDADE) ? ' target="_blank" rel="noopener"' : "";  // a cópia dentro do app abre na mesma tela
 const ANDROID = CFG.plataforma === "android" || !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "android");
 const NATIVO = () => window.Capacitor?.Plugins?.LocalNotifications || null;
 const PLANOS_PADRAO = [{ id: "plus_mensal", valor: 990 }, { id: "plus_anual", valor: 8900 }];
@@ -1004,7 +1005,7 @@ function vMais() {
       <div class="row"><button class="btn" data-act="export">Copiar backup</button><button class="btn" data-act="import">Restaurar backup</button><button class="btn ghost" data-act="wipe" style="color:var(--bad)">Apagar tudo</button></div>
       ${copias().length ? `<div class="stack" id="copias"><span class="label">Cópias guardadas</span>${copias().map((c, i) => `<div class="row between"><span class="small">${new Date(c.quando).toLocaleString("pt-BR")} · ${esc(c.rotulo)}</span><button class="btn sm" data-act="copia-restaurar" data-i="${i}">Voltar a esta</button></div>`).join("")}</div>` : ""}
       <div id="dataBox"></div></section>
-    <p class="small muted"><a href="${esc(PRIVACIDADE)}" target="_blank" rel="noopener">Política de privacidade</a> · Agora 2.2 · Ferramenta de apoio à organização. Não é dispositivo médico, não faz diagnóstico nem substitui tratamento: para isso, procure um profissional de saúde. Em crise, ligue 188 (CVV, 24h) ou 192 (SAMU).</p>
+    <p class="small muted"><a href="${esc(PRIVACIDADE)}"${PRIV_ALVO}>Política de privacidade</a> · Agora 2.2 · Ferramenta de apoio à organização. Não é dispositivo médico, não faz diagnóstico nem substitui tratamento: para isso, procure um profissional de saúde. Em crise, ligue 188 (CVV, 24h) ou 192 (SAMU).</p>
   </div>`;
 }
 function asrsResultado(r) {
@@ -1856,7 +1857,7 @@ function sheetInteresse(itemId) {
     <label class="f" for="inTel">WhatsApp ou telefone (opcional)<input type="tel" id="inTel" autocomplete="tel" maxlength="40"></label>
     <label class="f" for="inMsg">Quer contar algo? (opcional)<textarea id="inMsg" maxlength="1000" placeholder="Melhores horários, dúvidas..."></textarea></label>
     <div class="hp" aria-hidden="true"><label>Não preencha<input type="text" id="inSite" tabindex="-1" autocomplete="off"></label></div>
-    <label class="check"><input type="checkbox" id="inAceite"><span>Aceito que usem estes dados para responder a este pedido (veja a <a href="${esc(PRIVACIDADE)}" target="_blank" rel="noopener">política de privacidade</a>).</span></label>
+    <label class="check"><input type="checkbox" id="inAceite"><span>Aceito que usem estes dados para responder a este pedido (veja a <a href="${esc(PRIVACIDADE)}"${PRIV_ALVO}>política de privacidade</a>).</span></label>
     <label class="check"><input type="checkbox" id="inMkt"><span>Quero receber 3 e-mails curtos com dicas de organização. Dá para sair em um clique.</span></label>
     <div class="row"><button class="btn primary" id="ok">Enviar</button><button class="btn ghost" data-close>Cancelar</button></div><p id="inErr" class="small" role="alert"></p>`, sh => {
     $("#ok", sh).onclick = async () => {

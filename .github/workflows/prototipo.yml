@@ -1,6 +1,6 @@
-# Publica o protótipo estático (pasta prototipo/) no GitHub Pages a cada mudança no app, no site ou no catálogo.
-# Ative uma vez: Settings › Pages › Source: GitHub Actions.
-# Repositório privado: o GitHub Pages exige plano pago (Pro, Team). Sem ele, use Netlify Drop (prototipo/PUBLICAR.md).
+# Publica o protótipo estático (pasta prototipo/) no GitHub Pages da organização da empresa, no domínio próprio.
+# Só publica quando o verificador de lançamento libera (docs/ESTRUTURA-HOMOLOGADA.md): nada vai ao ar em conta pessoal.
+# Ative uma vez na organização: Settings › Pages › Source: GitHub Actions, e configure o domínio próprio.
 name: Protótipo no GitHub Pages
 on:
   push:
@@ -26,6 +26,8 @@ jobs:
         with: { python-version: "3.13" }
       - name: Gerar o protótipo
         run: python3 ferramentas/gerar_prototipo.py
+      - name: Verificador de lançamento (site no domínio e na conta da empresa)
+        run: python3 ferramentas/checar_lancamento.py --etapa site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: prototipo }

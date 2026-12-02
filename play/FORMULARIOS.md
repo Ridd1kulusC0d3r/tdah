@@ -17,7 +17,7 @@ Por que Produtividade e não Saúde: o uso principal é organizar tarefas e roti
 ## Política do app (Configurar o app)
 
 ### Política de privacidade
-URL: https://github.com/Ridd1kulusC0d3r/tdah/blob/main/PRIVACIDADE.md (ou o endereço do site, se você cadastrou `AGORA_PRIVACIDADE_URL`).
+URL: o `privacidade_url` de `config/lancamento.json`, no domínio da empresa (ex.: `https://agora.lumeclinica.com/privacidade.html`).
 
 ### Acesso ao app
 **Todas as funcionalidades estão disponíveis sem restrições de acesso.** (Não há login.)

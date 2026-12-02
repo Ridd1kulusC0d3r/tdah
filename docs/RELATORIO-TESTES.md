@@ -1,13 +1,13 @@
 # Relatório de testes — Agora 2.2
 
-Executado em 2026-12-01 22:42:25 num ambiente Linux na nuvem.
+Executado em 2026-12-02 02:48:38 num ambiente Linux na nuvem.
 
 | Suíte | Resultado |
 |---|---|
 | API e produção (`tests/test_api.py` e `tests/test_producao.py`, unittest) | **58/58** |
 | Mesmos testes sem o pacote opcional `cryptography` (cifra em Python puro) | **58 testes ok (2 pulados: comparam com a própria cryptography)** |
 | Ponta a ponta no navegador (`tests/test_ui.py`, Playwright + Chromium) | **123/123** |
-| Retomada e preparo, publicação (protótipo estático, PWA offline, app Android sem servidor, kit da Play) | **14/14** |
+| Retomada e preparo, publicação (protótipo estático, PWA offline, app Android sem servidor, kit da Play) | **18/18** |
 | Lógica de retomada em Node (`tests/test_retomada_logic.cjs`) | **ok** |
 
 ## Ambiente
@@ -101,6 +101,10 @@ Registro e validação, login e logout, limite de tentativas, recuperação de s
 | `test_publicacao.test_05_vitrine_e_site` | ✓ |
 | `test_publicacao.test_06_android_sem_servidor` | ✓ |
 | `test_publicacao.test_07_kit_da_play` | ✓ |
+| `test_lancamento.test_config_do_repositorio_bloqueia_hoje` | ✓ |
+| `test_lancamento.test_conta_pessoal_e_dominio_errado` | ✓ |
+| `test_lancamento.test_estrutura_completa_libera` | ✓ |
+| `test_lancamento.test_material_publico_sem_conta_pessoal` | ✓ |
 
 ## Verificações no navegador
 

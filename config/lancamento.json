@@ -1,0 +1,18 @@
+{
+  "_leia": "Estrutura oficial para colocar o Agora no ar. O verificador (ferramentas/checar_lancamento.py) bloqueia a versão da loja e o site público enquanto algo aqui estiver vazio, falso ou apontando para conta pessoal. Veja docs/ESTRUTURA-HOMOLOGADA.md.",
+  "dominio": "",
+  "contato_publico": "",
+  "privacidade_url": "",
+  "site_url": "",
+  "github_organizacao": "",
+  "confirmacoes": {
+    "dominio_registrado_no_cnpj": false,
+    "email_no_dominio_com_2fa": false,
+    "repositorio_na_organizacao": false,
+    "hospedagem_na_conta_da_empresa": false,
+    "play_console_conta_de_organizacao": false,
+    "chave_de_upload_no_cofre_da_empresa": false,
+    "backup_e_restauracao_testados": false,
+    "dois_administradores_em_cada_conta": false
+  }
+}

@@ -12,9 +12,13 @@ test_04_boas_vindas_em_endereco_publico (tests.test_publicacao.TestPublicacao.te
 test_05_vitrine_e_site (tests.test_publicacao.TestPublicacao.test_05_vitrine_e_site) ... ok
 test_06_android_sem_servidor (tests.test_publicacao.TestPublicacao.test_06_android_sem_servidor) ... ok
 test_07_kit_da_play (tests.test_publicacao.TestPublicacao.test_07_kit_da_play) ... ok
+test_config_do_repositorio_bloqueia_hoje (tests.test_lancamento.TestLancamento.test_config_do_repositorio_bloqueia_hoje) ... ok
+test_conta_pessoal_e_dominio_errado (tests.test_lancamento.TestLancamento.test_conta_pessoal_e_dominio_errado) ... ok
+test_estrutura_completa_libera (tests.test_lancamento.TestLancamento.test_estrutura_completa_libera) ... ok
+test_material_publico_sem_conta_pessoal (tests.test_lancamento.TestLancamento.test_material_publico_sem_conta_pessoal) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 16.321s
+Ran 18 tests in 14.385s
 
 OK
 PASS: task/course resumption, partial progress, reduced steps, source preservation, summary selection/export text, private snapshot, escaping and empty-step validation.

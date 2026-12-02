@@ -4,6 +4,8 @@ O passo a passo para colocar no ar, operar no dia a dia e agir quando algo dá e
 
 ## 1. Antes do primeiro deploy (uma vez)
 
+> Primeiro, a estrutura da empresa: `python3 ferramentas/checar_lancamento.py --etapa servidor` precisa dizer "pode publicar" (domínio, e-mail, repositório, hospedagem e backup em nome da empresa; ver `docs/ESTRUTURA-HOMOLOGADA.md`).
+
 | # | Tarefa | Comando ou onde | Feito |
 |---|---|---|---|
 | 1 | Criar o repositório privado no GitHub e subir a pasta | `git init && git add . && git commit -m "Agora 2.0"` e `git push` | ☐ |

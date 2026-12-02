@@ -19,7 +19,7 @@ jobs:
       - name: Regras de retomada e privacidade do paciente
         run: node tests/test_retomada_logic.cjs
       - name: Testes da API e de produção
-        run: python3 -m unittest tests.test_api tests.test_producao -v
+        run: python3 -m unittest tests.test_api tests.test_producao tests.test_lancamento -v
   navegador:
     runs-on: ubuntu-latest
     needs: api
