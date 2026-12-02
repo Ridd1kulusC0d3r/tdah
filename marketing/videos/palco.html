@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --tinta:#18211d; --fundo:#121a16; --verde:#0b6b57; --verde-claro:#4fbf9f; --papel:#edefea; --marca:#ffe977; --suave:#a9b4ad; --perigo:#e5484d;
+  --f:"Atkinson Next", system-ui, sans-serif; --m:"Atkinson Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;background:var(--fundo)}
+#palco{position:relative;overflow:hidden;background:var(--fundo);color:var(--papel);font-family:var(--f)}
+.v #palco{width:1080px;height:1920px}
+.h #palco{width:1920px;height:1080px}
+#brilho{position:absolute;inset:0;pointer-events:none}
+.claro #palco{background:var(--papel);color:var(--tinta)}
+
+/* legendas */
+#leg{position:absolute;display:flex;flex-direction:column;gap:22px}
+.v #leg{left:84px;right:84px;top:190px}
+.h #leg{left:140px;width:900px;top:50%;transform:translateY(-50%)}
+.bloco{font-weight:800;letter-spacing:-.025em;line-height:1.06;will-change:transform,opacity}
+.v .bloco{font-size:92px}
+.h .bloco{font-size:78px}
+.bloco.menor{font-weight:600;letter-spacing:-.01em;color:var(--suave)}
+.v .bloco.menor{font-size:54px;line-height:1.2}
+.h .bloco.menor{font-size:44px;line-height:1.25}
+.claro .bloco.menor{color:#56605a}
+.mk{position:relative;white-space:nowrap;color:var(--tinta);z-index:0;padding:0 .08em;margin:0 -.04em}
+.mk i{position:absolute;left:0;top:.08em;bottom:.02em;background:var(--marca);border-radius:.12em;z-index:-1;transform-origin:left center}
+.mk.semfundo{color:inherit}
+#olho{position:absolute;font-family:var(--m);font-weight:600;color:var(--marca);letter-spacing:.06em;text-transform:uppercase}
+.v #olho{left:84px;top:120px;font-size:34px}
+.h #olho{left:140px;top:110px;font-size:30px}
+
+/* celular */
+#cel{position:absolute;border-radius:76px;background:#0b100d;padding:18px;box-shadow:0 40px 120px rgba(0,0,0,.45),0 0 0 2px #2c332f inset;will-change:transform}
+.h #cel{border-radius:52px;padding:13px}
+#tela{position:relative;overflow:hidden;border-radius:58px;background:#edefea}
+.h #tela{border-radius:40px}
+#conteudo{position:absolute;left:0;top:0;width:780px;height:1688px;transform-origin:0 0;will-change:transform}
+#conteudo img{position:absolute;inset:0;width:780px;height:1688px}
+.hl{position:absolute;border:7px solid var(--marca);border-radius:22px;box-shadow:0 0 0 9999px rgba(18,26,22,.0)}
+.toque{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:8px solid #fff;background:rgba(255,233,119,.35)}
+
+/* especiais */
+.esp{position:absolute;inset:0}
+.cartao{background:#fff;color:var(--tinta);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.lista-item{display:flex;align-items:center;gap:26px;padding:26px 34px;border-bottom:2px solid #e3e6df;font-size:44px;font-weight:600}
+.lista-item:before{content:"";flex:none;width:40px;height:40px;border:5px solid #8b958e;border-radius:50%}
+.contador{font-family:var(--m);font-weight:600}
+.selo{display:inline-flex;align-items:center;gap:16px;border-radius:999px;padding:16px 30px;font-weight:700}
+.logo{display:block}
+</style></head>
+<body class="v">
+<div id="palco"><canvas id="brilho"></canvas><div id="esp"></div><div id="olho"></div><div id="leg"></div>
+  <div id="cel" hidden><div id="tela"><div id="conteudo"></div></div></div>
+</div>
+<script>
+const LOGO = `<svg class="logo" viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#18211d"/><circle cx="256" cy="256" r="148" fill="none" stroke="#edefea" stroke-width="38"/><path d="M256 256V129a127 127 0 0 1 120.8 87.8Z" fill="#ffe977"/></svg>`;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const prog = (t, a, d) => clamp((t - a) / d);
+const lerp = (a, b, p) => a + (b - a) * p;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+// *palavra* vira marca-texto amarelo
+const marcar = s => esc(s).replace(/\*([^*]+)\*/g, '<span class="mk"><i></i>$1</span>');
+
+let SC = null, GEO = null, ESP = null;
+
+function setScene(spec) {
+  SC = spec;
+  document.body.className = (spec.fmt === "h" ? "h" : "v") + (spec.bg === "claro" ? " claro" : "");
+  $("#olho").textContent = spec.olho || "";
+  $("#leg").innerHTML = (spec.caption || []).map((c, i) => `<div class="bloco ${c.menor ? "menor" : ""}" data-i="${i}">${marcar(c.text)}</div>`).join("");
+  if (spec.capTop != null) $("#leg").style.top = spec.capTop + "px"; else $("#leg").style.top = "";
+  // celular
+  const cel = $("#cel");
+  cel.hidden = !spec.phone;
+  if (spec.phone) {
+    const P = spec.phone;
+    const H = spec.fmt === "h";
+    const telaW = P.w || (H ? 440 : 680), k0 = telaW / 780, telaH = Math.round(1688 * k0);
+    const pad = H ? 13 : 18;
+    const x = P.x != null ? P.x : (H ? 1920 - 170 - telaW - 2 * pad : (1080 - telaW - 2 * pad) / 2);
+    const y = P.y != null ? P.y : (H ? (1080 - telaH - 2 * pad) / 2 : 640);
+    GEO = { telaW, telaH, k0, x, y, alvoY: P.alvoY != null ? P.alvoY : (H ? telaH / 2 : 380) };
+    cel.style.left = x + "px"; cel.style.top = y + "px";
+    $("#tela").style.width = telaW + "px"; $("#tela").style.height = telaH + "px";
+    $("#conteudo").innerHTML = P.imgs.map((m, i) => `<img src="capturas/${m.src}.png" data-i="${i}">`).join("")
+      + (P.hl || []).map((h, i) => `<div class="hl" data-i="${i}" style="left:${h.box[0] - 10}px;top:${h.box[1] - 10}px;width:${h.box[2] + 20}px;height:${h.box[3] + 20}px"></div>`).join("")
+      + (P.tap || []).map((h, i) => `<div class="toque" data-i="${i}" style="left:${h.box[0] + h.box[2] / 2}px;top:${h.box[1] + h.box[3] / 2}px"></div>`).join("");
+  }
+  // especial
+  $("#esp").innerHTML = "";
+  ESP = spec.special ? ESPECIAIS[spec.special.type](spec.special, $("#esp"), spec) : null;
+  return true;
+}
+
+function zoomEm(t) {
+  // devolve escala e deslocamento do conteúdo dentro da tela
+  const P = SC.phone, z = P.zoom || [];
+  let k = 1, cx = 390, cy = null;
+  let estado = { k: 1, cx: 390, cy: null };
+  for (const q of z) {
+    const p = easeIO(prog(t, q.at, q.dur || .8));
+    if (p <= 0) break;
+    const alvo = { k: Math.max(1, Math.min(q.k || 1.35, 780 * .96 / q.box[2])), cx: q.box[0] + q.box[2] / 2, cy: q.box[1] + q.box[3] / 2 };  // caixa larga: só desloca, sem cortar as laterais
+    const de = { k: estado.k, cx: estado.cx, cy: estado.cy == null ? alvo.cy : estado.cy };
+    estado = { k: lerp(de.k, alvo.k, p), cx: lerp(de.cx, alvo.cx, p), cy: lerp(de.cy, alvo.cy, p) };
+    if (q.volta) { const pv = easeIO(prog(t, q.volta, .8)); if (pv > 0) estado = { k: lerp(estado.k, 1, pv), cx: lerp(estado.cx, 390, pv), cy: estado.cy }; }
+  }
+  return estado;
+}
+
+function seek(t) {
+  if (!SC) return;
+  // brilho de fundo (deriva lenta)
+  const cv = $("#brilho"), W = SC.fmt === "h" ? 1920 : 1080, Hh = SC.fmt === "h" ? 1080 : 1920;
+  if (cv.width !== W) { cv.width = W; cv.height = Hh; }
+  const g = cv.getContext("2d"); g.clearRect(0, 0, W, Hh);
+  if (SC.bg !== "claro") {
+    const T = (SC.t0 || 0) + t;
+    const gx = W * (SC.fmt === "h" ? .72 : .5) + Math.sin(T * .25) * 60, gy = Hh * (SC.fmt === "h" ? .5 : .62) + Math.cos(T * .2) * 50;
+    const r = g.createRadialGradient(gx, gy, 0, gx, gy, Hh * .62);
+    r.addColorStop(0, "rgba(11,107,87,.55)"); r.addColorStop(1, "rgba(11,107,87,0)");
+    g.fillStyle = r; g.fillRect(0, 0, W, Hh);
+  }
+  // legendas
+  (SC.caption || []).forEach((c, i) => {
+    const el = document.querySelector(`.bloco[data-i="${i}"]`);
+    const p = ease(prog(t, c.at, .45));
+    let o = p, dy = (1 - p) * 40;
+    if (c.out != null) { const q = ease(prog(t, c.out, .35)); o *= 1 - q; dy -= q * 20; }
+    el.style.opacity = o; el.style.transform = `translateY(${dy}px)`;
+    el.style.display = (c.out != null && t > c.out + .4) || t < c.at - .01 && c.colapsa ? "none" : "";
+    el.querySelectorAll(".mk i").forEach((m, j) => {
+      const q = ease(prog(t, c.at + .35 + j * .25, .4));
+      m.style.transform = `scaleX(${q})`; m.style.width = "100%";
+      m.parentElement.style.color = q > .5 ? "" : (SC.bg === "claro" ? "#18211d" : "#edefea");  // texto claro até o marca-texto passar
+    });
+  });
+  const ol = $("#olho"); ol.style.opacity = ease(prog(t, SC.olhoAt || 0, .4));
+  // celular
+  if (SC.phone) {
+    const P = SC.phone, cel = $("#cel");
+    let dy = 0, o = 1;
+    if (P.enter) { const p = ease(prog(t, P.enterAt || 0, .7)); dy = (1 - p) * 500; o = clamp(p * 1.5); }
+    if (P.saida != null) { const p = easeIO(prog(t, P.saida, .6)); dy += p * 700; }
+    cel.style.transform = `translateY(${dy}px)`; cel.style.opacity = o;
+    P.imgs.forEach((m, i) => { document.querySelector(`#conteudo img[data-i="${i}"]`).style.opacity = i === 0 ? 1 : ease(prog(t, m.at, .22)); });
+    (P.hl || []).forEach((h, i) => {
+      const el = document.querySelector(`.hl[data-i="${i}"]`);
+      let p = ease(prog(t, h.at, .3)); if (h.out != null) p *= 1 - ease(prog(t, h.out, .3));
+      el.style.opacity = p; el.style.transform = `scale(${lerp(1.08, 1, p)})`;
+    });
+    (P.tap || []).forEach((h, i) => {
+      const el = document.querySelector(`.toque[data-i="${i}"]`);
+      const p = prog(t, h.at, .55);
+      el.style.opacity = p > 0 && p < 1 ? 1 - p : 0; el.style.transform = `scale(${lerp(.4, 1.5, ease(p))})`;
+    });
+    const z = zoomEm(t), k = GEO.k0 * z.k;
+    const cy = z.cy == null ? null : z.cy;
+    let tx = GEO.telaW / 2 - z.cx * k, ty = cy == null ? 0 : GEO.alvoY - cy * k;
+    tx = clamp(tx, GEO.telaW - 780 * k, 0); ty = clamp(ty, GEO.telaH - 1688 * k, 0);
+    $("#conteudo").style.transform = `translate(${tx}px,${ty}px) scale(${k})`;
+  }
+  if (ESP) ESP(t);
+  return true;
+}
+
+/* ---------- cenas especiais ---------- */
+const ESPECIAIS = {
+  // lista infinita rolando com contador
+  lista(o, raiz, sc) {
+    const itens = ["Responder o e-mail do RH", "Marcar dentista", "Pagar a conta de luz", "Enviar a proposta", "Lavar a roupa", "Estudar para a prova",
+      "Trocar a lâmpada", "Ligar para a mãe", "Renovar a receita", "Cancelar a assinatura", "Arrumar a mesa", "Fazer a declaração", "Comprar presente",
+      "Revisar o relatório", "Agendar o mecânico", "Ler o capítulo 3", "Mandar os slides", "Organizar as fotos", "Devolver o livro", "Atualizar o currículo"];
+    const lista = itens.concat(itens).concat(itens);
+    raiz.innerHTML = `<div class="cartao" style="position:absolute;left:110px;right:110px;top:${o.top || 720}px;height:1400px;overflow:hidden">
+      <div id="rol">${lista.map(x => `<div class="lista-item">${esc(x)}</div>`).join("")}</div></div>`;
+    const rol = raiz.querySelector("#rol"), card = raiz.firstElementChild;
+    return t => {
+      if (o.parada) {
+        rol.style.transform = `translateY(-2600px)`;
+        const p = ease(prog(t, .1, 1.2));
+        card.style.opacity = lerp(1, .32, p); card.style.filter = `blur(${p * 3}px)`;
+        card.style.transform = `scale(${lerp(1, .96, p)})`;
+        return;
+      }
+      const v = Math.pow(prog(t, .2, o.dur || 3.6), 1.6);
+      rol.style.transform = `translateY(${-v * 2600}px)`;
+    };
+  },
+  // bateria que esvazia
+  bateria(o, raiz) {
+    raiz.innerHTML = `<div style="position:absolute;left:50%;top:930px;transform:translateX(-50%)">
+      <div style="position:relative;width:520px;height:250px;border:18px solid #edefea;border-radius:46px;padding:16px">
+        <div id="carga" style="height:100%;border-radius:22px;background:#4fbf9f"></div>
+        <div style="position:absolute;right:-56px;top:70px;width:30px;height:76px;border-radius:0 14px 14px 0;background:#edefea"></div></div>
+      <div id="pct" class="contador" style="text-align:center;font-size:150px;margin-top:40px">100%</div></div>`;
+    const carga = raiz.querySelector("#carga"), pct = raiz.querySelector("#pct");
+    return t => {
+      const v = lerp(100, o.ate || 10, easeIO(prog(t, .4, 1.8)));
+      carga.style.width = v + "%"; carga.style.background = v < 25 ? "#e5484d" : v < 55 ? "#f2b84b" : "#4fbf9f";
+      pct.textContent = Math.round(v) + "%";
+      raiz.firstElementChild.style.opacity = 1 - ease(prog(t, o.some || 99, .4));
+    };
+  },
+  // sequência que zera (o jeito comum) → dias em que voltou (o jeito do Agora)
+  sequencia(o, raiz) {
+    raiz.innerHTML = `<div style="position:absolute;left:110px;right:110px;top:900px">
+      <div class="cartao" id="seq" style="padding:56px 60px">
+        <div style="font-size:44px;font-weight:700;color:#56605a">Sequência</div>
+        <div style="display:flex;align-items:baseline;gap:22px;margin-top:10px"><span id="num" class="contador" style="font-size:210px;line-height:1">12</span><span style="font-size:56px;font-weight:700">dias</span></div>
+        <div id="zerou" style="margin-top:24px;font-size:46px;font-weight:700;color:#e5484d;opacity:0">Você perdeu a sequência.</div></div></div>`;
+    const num = raiz.querySelector("#num"), z = raiz.querySelector("#zerou"), card = raiz.querySelector("#seq");
+    return t => {
+      const p = prog(t, o.zera || 1.2, .5);
+      num.textContent = p > .5 ? "0" : "12"; num.style.color = p > .5 ? "#e5484d" : "#18211d";
+      z.style.opacity = ease(prog(t, (o.zera || 1.2) + .3, .4));
+      const shake = p > 0 && p < 1 ? Math.sin(p * 40) * 14 * (1 - p) : 0;
+      card.style.transform = `translateX(${shake}px)`;
+      raiz.firstElementChild.style.opacity = 1 - ease(prog(t, o.some || 99, .4));
+    };
+  },
+  // abertura com a marca
+  titulo(o, raiz, sc) {
+    const H = sc.fmt === "h";
+    raiz.innerHTML = `<div id="tt" style="position:absolute;inset:0;display:flex;flex-direction:${H ? "row" : "column"};align-items:center;justify-content:center;gap:${H ? 60 : 50}px">
+      <div id="lg" style="width:${H ? 300 : 320}px">${LOGO}</div>
+      <div style="text-align:${H ? "left" : "center"}"><div id="nm" style="font-size:${H ? 170 : 190}px;font-weight:800;letter-spacing:-.04em;line-height:1">Agora</div>
+      <div id="sb" style="font-size:${H ? 54 : 58}px;font-weight:600;color:#a9b4ad;margin-top:18px">${esc(o.sub || "uma ação por vez")}</div></div></div>`;
+    const lg = raiz.querySelector("#lg"), nm = raiz.querySelector("#nm"), sb = raiz.querySelector("#sb"), tt = raiz.querySelector("#tt");
+    return t => {
+      const p = ease(prog(t, .1, .7));
+      lg.style.transform = `scale(${lerp(.6, 1, p)}) rotate(${lerp(-90, 0, p)}deg)`; lg.style.opacity = p;
+      nm.style.opacity = ease(prog(t, .45, .5)); nm.style.transform = `translateY(${(1 - ease(prog(t, .45, .5))) * 30}px)`;
+      sb.style.opacity = ease(prog(t, .8, .5));
+      tt.style.opacity = 1 - ease(prog(t, o.some || 99, .4));
+    };
+  },
+  // lista de garantias que entra item a item
+  itens(o, raiz, sc) {
+    const H = sc.fmt === "h";
+    raiz.innerHTML = `<div style="position:absolute;${H ? "left:1100px;top:50%;transform:translateY(-50%);width:680px" : "left:110px;right:110px;top:" + (o.top || 900) + "px"}">
+      ${o.itens.map((x, i) => `<div class="it" data-i="${i}" style="display:flex;align-items:center;gap:30px;padding:30px 0;border-bottom:2px solid rgba(237,239,234,.15);font-size:${H ? 52 : 60}px;font-weight:700">
+      <span style="flex:none;width:${H ? 64 : 72}px;height:${H ? 64 : 72}px;border-radius:50%;background:#ffe977;color:#18211d;display:grid;place-items:center;font-size:${H ? 38 : 44}px">${x.ico || "✓"}</span>${esc(x.t)}</div>`).join("")}</div>`;
+    const its = [...raiz.querySelectorAll(".it")];
+    return t => its.forEach((el, i) => { const p = ease(prog(t, o.itens[i].at, .45)); el.style.opacity = p; el.style.transform = `translateX(${(1 - p) * 60}px)`; });
+  },
+  // cartão final com chamada
+  fim(o, raiz, sc) {
+    const H = sc.fmt === "h";
+    raiz.innerHTML = `<div id="fc" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px;${H ? "" : "padding-bottom:260px"}">
+      <div id="lg" style="width:${H ? 200 : 260}px">${LOGO}</div>
+      <div style="font-size:${H ? 120 : 150}px;font-weight:800;letter-spacing:-.04em;margin-top:30px;line-height:1">Agora</div>
+      <div id="cta" style="margin-top:46px;font-size:${H ? 60 : 66}px;font-weight:800;line-height:1.12;letter-spacing:-.02em">${marcar(o.cta)}</div>
+      <div id="sub" style="margin-top:28px;font-size:${H ? 40 : 46}px;font-weight:600;color:#a9b4ad;line-height:1.3">${esc(o.sub)}</div>
+      <div id="rod" style="position:absolute;left:0;right:0;bottom:${H ? 60 : 300}px;font-size:${H ? 28 : 32}px;color:#a9b4ad;line-height:1.45;padding:0 80px">
+        Deivison Mendes · Psicólogo CRP-04/65709 · responsável técnico<br>Ferramenta de apoio à organização. Não é dispositivo médico nem substitui tratamento.</div></div>`;
+    const lg = raiz.querySelector("#lg"), cta = raiz.querySelector("#cta"), sub = raiz.querySelector("#sub"), rod = raiz.querySelector("#rod");
+    return t => {
+      const p = ease(prog(t, .05, .6)); lg.style.transform = `scale(${lerp(.7, 1, p)})`; lg.style.opacity = p;
+      cta.style.opacity = ease(prog(t, .35, .5)); cta.style.transform = `translateY(${(1 - ease(prog(t, .35, .5))) * 30}px)`;
+      cta.querySelectorAll(".mk i").forEach(m => { const q = ease(prog(t, .8, .45)); m.style.width = "100%"; m.style.transform = `scaleX(${q})`; m.parentElement.style.color = q > .5 ? "" : "#edefea"; });
+      sub.style.opacity = ease(prog(t, .7, .5)); rod.style.opacity = ease(prog(t, .9, .5));
+    };
+  },
+};
+</script>
+</body></html>

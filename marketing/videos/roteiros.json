@@ -1,0 +1,308 @@
+{
+ "short-01-lista-infinita": {
+  "titulo": "Short 1 · A lista infinita",
+  "duracao": 36.31,
+  "falas": [
+   {
+    "cena": 1,
+    "inicio": 0.35,
+    "fala": "Sua lista tem quarenta e sete itens.",
+    "max": 3.04
+   },
+   {
+    "cena": 1,
+    "inicio": 3.39,
+    "fala": "E você não começou nenhum.",
+    "max": 2.48
+   },
+   {
+    "cena": 2,
+    "inicio": 6.22,
+    "fala": "Pra muita gente com TDAH, lista grande não organiza.",
+    "max": 3.81
+   },
+   {
+    "cena": 2,
+    "inicio": 10.03,
+    "fala": "Ela trava.",
+    "max": 1.32
+   },
+   {
+    "cena": 3,
+    "inicio": 11.7,
+    "fala": "O Agora mostra uma coisa só: a sua próxima ação.",
+    "max": 4.2
+   },
+   {
+    "cena": 3,
+    "inicio": 15.9,
+    "fala": "E explica por que escolheu essa.",
+    "max": 2.85
+   },
+   {
+    "cena": 4,
+    "inicio": 19.1,
+    "fala": "Travou mesmo assim? Quebre em passos pequenos.",
+    "max": 3.24
+   },
+   {
+    "cena": 5,
+    "inicio": 22.69,
+    "fala": "O primeiro passo é pequeno de propósito.",
+    "max": 3.04
+   },
+   {
+    "cena": 5,
+    "inicio": 25.73,
+    "fala": "Começar é a parte difícil.",
+    "max": 2.48
+   },
+   {
+    "cena": 6,
+    "inicio": 28.56,
+    "fala": "O Agora está em teste no Android. Quer testar antes de todo mundo? Link na bio.",
+    "max": 7.75
+   }
+  ]
+ },
+ "short-02-bateria-fraca": {
+  "titulo": "Short 2 · Dia de bateria fraca",
+  "duracao": 40.36,
+  "falas": [
+   {
+    "cena": 1,
+    "inicio": 0.35,
+    "fala": "Tem dia que a bateria acorda em dez por cento.",
+    "max": 4.4
+   },
+   {
+    "cena": 2,
+    "inicio": 5.1,
+    "fala": "E o plano de ontem continua cobrando como se fosse cem.",
+    "max": 4.78
+   },
+   {
+    "cena": 3,
+    "inicio": 10.23,
+    "fala": "No Agora, você toca em: hoje cabe menos.",
+    "max": 3.63
+   },
+   {
+    "cena": 4,
+    "inicio": 14.21,
+    "fala": "O app propõe uma versão possível: um passo de dois minutos.",
+    "max": 4.58
+   },
+   {
+    "cena": 4,
+    "inicio": 18.79,
+    "fala": "O plano original continua guardado.",
+    "max": 2.47
+   },
+   {
+    "cena": 5,
+    "inicio": 21.61,
+    "fala": "Depois, foco com o tempo à vista. Sem adivinhar quanto falta.",
+    "max": 4.78
+   },
+   {
+    "cena": 6,
+    "inicio": 26.74,
+    "fala": "Avançou só um pouco? Conta.",
+    "max": 2.27
+   },
+   {
+    "cena": 6,
+    "inicio": 29.01,
+    "fala": "Você anota onde parou e volta dali.",
+    "max": 3.25
+   },
+   {
+    "cena": 7,
+    "inicio": 32.61,
+    "fala": "O Agora está em teste no Android. Quer testar antes de todo mundo? Link na bio.",
+    "max": 7.75
+   }
+  ]
+ },
+ "short-03-voltar-sem-culpa": {
+  "titulo": "Short 3 · Voltar sem culpa",
+  "duracao": 37.15,
+  "falas": [
+   {
+    "cena": 1,
+    "inicio": 0.35,
+    "fala": "Ficou três dias sem abrir o app?",
+    "max": 3.24
+   },
+   {
+    "cena": 2,
+    "inicio": 3.94,
+    "fala": "Muito app zera a sua sequência e faz você se sentir em falta.",
+    "max": 5.55
+   },
+   {
+    "cena": 3,
+    "inicio": 9.84,
+    "fala": "O Agora conta os dias em que você voltou.",
+    "max": 3.81
+   },
+   {
+    "cena": 3,
+    "inicio": 13.65,
+    "fala": "Não os dias em que faltou.",
+    "max": 2.86
+   },
+   {
+    "cena": 4,
+    "inicio": 16.86,
+    "fala": "E guarda onde você parou: o próximo passo, a página, o material.",
+    "max": 5.17
+   },
+   {
+    "cena": 5,
+    "inicio": 22.38,
+    "fala": "Um diário de um minuto vira um painel de pistas.",
+    "max": 4.2
+   },
+   {
+    "cena": 5,
+    "inicio": 26.58,
+    "fala": "Pistas para observar, não diagnóstico.",
+    "max": 2.47
+   },
+   {
+    "cena": 6,
+    "inicio": 29.4,
+    "fala": "O Agora está em teste no Android. Quer testar antes de todo mundo? Link na bio.",
+    "max": 7.75
+   }
+  ]
+ },
+ "youtube-conheca-o-agora": {
+  "titulo": "YouTube · Conheça o Agora",
+  "duracao": 118.28,
+  "falas": [
+   {
+    "cena": 1,
+    "inicio": 0.35,
+    "fala": "Se você tem TDAH, ou se reconhece no jeito TDAH de funcionar, já sabe:",
+    "max": 5.73
+   },
+   {
+    "cena": 1,
+    "inicio": 6.08,
+    "fala": "o difícil não é saber o que fazer. É começar.",
+    "max": 4.4
+   },
+   {
+    "cena": 2,
+    "inicio": 10.83,
+    "fala": "O Agora é um organizador que responde uma pergunta só: o que dá para começar agora?",
+    "max": 6.7
+   },
+   {
+    "cena": 3,
+    "inicio": 17.88,
+    "fala": "Na tela inicial, ele escolhe uma tarefa pelo prazo, pela prioridade e pela energia que você tem hoje.",
+    "max": 7.27
+   },
+   {
+    "cena": 3,
+    "inicio": 25.15,
+    "fala": "E mostra por que escolheu.",
+    "max": 2.48
+   },
+   {
+    "cena": 4,
+    "inicio": 27.98,
+    "fala": "Se travar, toque em quebrar em passos.",
+    "max": 3.04
+   },
+   {
+    "cena": 4,
+    "inicio": 31.02,
+    "fala": "Ele sugere um começo pequeno, como abrir o arquivo. Pequeno de propósito.",
+    "max": 5.17
+   },
+   {
+    "cena": 5,
+    "inicio": 36.54,
+    "fala": "Em dia de bateria fraca, hoje cabe menos encolhe o passo para dois, cinco ou dez minutos, sem apagar o plano.",
+    "max": 8.63
+   },
+   {
+    "cena": 6,
+    "inicio": 45.52,
+    "fala": "No foco, o tempo fica visível num anel, com ruído branco, rosa, marrom, chuva ou ondas.",
+    "max": 6.5
+   },
+   {
+    "cena": 6,
+    "inicio": 52.02,
+    "fala": "No fim, você diz se concluiu, se avançou um pouco ou se vai retomar depois.",
+    "max": 6.32
+   },
+   {
+    "cena": 7,
+    "inicio": 58.69,
+    "fala": "Se parou no meio, o app guarda onde: a página, o material, o próximo passo.",
+    "max": 6.32
+   },
+   {
+    "cena": 8,
+    "inicio": 65.36,
+    "fala": "As rotinas são sequências curtas, com tempo por passo e lembrete. Para começar a manhã ou desligar o dia.",
+    "max": 7.86
+   },
+   {
+    "cena": 9,
+    "inicio": 73.57,
+    "fala": "O diário leva um minuto: humor, energia, sono e atividade.",
+    "max": 4.2
+   },
+   {
+    "cena": 9,
+    "inicio": 77.77,
+    "fala": "No painel, isso vira gráficos e pistas para observar. Pistas, não diagnóstico.",
+    "max": 5.16
+   },
+   {
+    "cena": 10,
+    "inicio": 83.28,
+    "fala": "E antes da terapia, três perguntas e um resumo dos seus registros para levar à sessão.",
+    "max": 6.5
+   },
+   {
+    "cena": 10,
+    "inicio": 89.78,
+    "fala": "Você revisa tudo antes de compartilhar.",
+    "max": 2.86
+   },
+   {
+    "cena": 11,
+    "inicio": 92.99,
+    "fala": "Sem conta e sem anúncios. Tudo fica no seu celular.",
+    "max": 4.2
+   },
+   {
+    "cena": 11,
+    "inicio": 97.19,
+    "fala": "Você pode copiar um backup ou apagar tudo quando quiser.",
+    "max": 4.39
+   },
+   {
+    "cena": 12,
+    "inicio": 101.93,
+    "fala": "O Agora é uma ferramenta de apoio à organização. Não é dispositivo médico e não substitui tratamento.",
+    "max": 7.09
+   },
+   {
+    "cena": 13,
+    "inicio": 109.37,
+    "fala": "Ele está em teste fechado no Android. Se quiser testar e ajudar a melhorar, o link está na descrição.",
+    "max": 8.91
+   }
+  ]
+ }
+}
