@@ -1,6 +1,6 @@
 # Relatório de testes — Agora 2.2
 
-Executado em 2026-11-25 00:43:06 num ambiente Linux na nuvem.
+Executado em 2026-12-01 22:42:25 num ambiente Linux na nuvem.
 
 | Suíte | Resultado |
 |---|---|
@@ -12,7 +12,7 @@ Executado em 2026-11-25 00:43:06 num ambiente Linux na nuvem.
 
 ## Ambiente
 
-- Python 3.13.18 em Linux 6.18.44-fc-v880
+- Python 3.13.18 em Linux 6.18.44-fc-v1098
 - Playwright ?, Chromium headless
 - Telas: 1280×860 e 1360×900 (computador), 390×844 (celular); temas claro, escuro, Matrix e Clean
 - Modo Android simulado: AGORA_CONFIG de Android e plugin de notificações falso para conferir os lembretes agendados

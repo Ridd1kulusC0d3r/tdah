@@ -160,6 +160,8 @@ class TestPublicacao(unittest.TestCase):
             pg.click("[data-go=mais]")
             for sec in ("#sec-conta", "#sec-planos", "#sec-vinculo"):
                 self.assertEqual(pg.locator(sec).count(), 0, f"{sec} não aparece sem servidor no Android")
+            self.assertFalse(pg.evaluate("S.routines.some(r => r.from) || S.tasks.some(t => t.from) || S.notes.length > 0"),
+                             "exemplo sem itens de profissional quando não há vínculo")
             texto = pg.locator("main").inner_text()
             for proibido in ("Assinar", "Assinaturas", "Plus", "Pix", "cartão"):
                 self.assertNotIn(proibido, texto, f"Android sem venda de digital: {proibido}")

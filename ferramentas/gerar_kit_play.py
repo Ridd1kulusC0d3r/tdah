@@ -10,6 +10,7 @@
 As capturas vêm do mesmo www/ que vai para o app (android/preparar-www.py), sem servidor,
 exatamente como a pessoa vê depois de instalar. Precisa do Playwright (já usado nos testes).
 """
+import datetime as dt
 import functools
 import http.server
 import shutil
@@ -79,6 +80,8 @@ def main():
         ctx = b.new_context(viewport={"width": 360, "height": 640}, device_scale_factor=2.5, is_mobile=True, has_touch=True,
                             color_scheme="light", locale="pt-BR", timezone_id="America/Sao_Paulo")
         pg = ctx.new_page()
+        # manhã fixa: a tela Agora mostra a próxima tarefa (à noite ela mostra a rotina de desligar o dia)
+        pg.clock.install(time=dt.datetime(2026, 12, 1, 10, 12, tzinfo=dt.timezone(dt.timedelta(hours=-3))))
         def abrir(recarregar=False):
             pg.reload() if recarregar else pg.goto(base + "index.html")
             pg.wait_for_selector("#exemplo")  # boas-vindas: o exemplo não é salvo, então ela volta a cada abertura

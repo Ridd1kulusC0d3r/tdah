@@ -491,6 +491,13 @@ function exemplo() {
     S.tasks.push({ id: "td" + i, title: t, energy: "baixa", type: ty, priority: "media", created: diasAtras(12 + i), steps: [], done: true, doneAt: diasAtras(2 + i * 2) }));
   S.screenings.push({ date: diasAtras(19), type: "ASRS-A", answers: [3, 3, 2, 4, 3, 2], positives: 5, positive: true });
   S.notes.push({ from: "Dra. Ana Ribeiro (exemplo)", text: "Nesta semana, repare em quais horários a tarefa mais pesada flui melhor. Só observar, sem cobrança.", date: diasAtras(2) });
+  if (ANDROID && !CFG.api) {  // app da loja sem servidor: não há vínculo com profissional, então o exemplo não mostra itens prescritos
+    S.routines = S.routines.filter(r => !r.from);
+    S.routineRuns = S.routineRuns.filter(r => r.routineId !== "rp1");
+    S.tasks = S.tasks.filter(t => !t.from);
+    S.notes = [];
+    S.screenings = [];
+  }
   return S;
 }
 
